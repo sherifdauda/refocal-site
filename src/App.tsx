@@ -1,31 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 export function App() {
-  const [isMounted, setIsMounted] = useState(false);
-  const [email, setEmail] = useState('');
-  const [submitted, setSubmitted] = useState(false);
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-
-    const formData = new FormData();
-    formData.append('form-name', 'waitlist');
-    formData.append('email', email);
-
-    try {
-      await fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(formData as any).toString(),
-      });
-      setSubmitted(true);
-    } catch (error) {
-      console.error('Form submission error:', error);
-    }
-  };
   const blurFade = (delay: number) => ({
     initial: {
       opacity: 0,
@@ -45,11 +20,6 @@ export function App() {
   });
   return (
     <div className="relative w-full bg-[#0a0a0a] selection:bg-white/20 selection:text-white">
-      {/* Hidden form for Netlify to detect at build time */}
-      <form name="waitlist" data-netlify="true" hidden>
-        <input type="email" name="email" />
-      </form>
-
       {/* HERO SECTION */}
       <section className="relative h-screen w-full overflow-hidden flex flex-col items-center justify-center">
         {/* Layered Gradient Background */}
@@ -148,7 +118,7 @@ export function App() {
           
           <div className="w-full md:w-1/3 text-center md:text-left order-2 md:order-1">
             <p className="text-xs sm:text-xs text-white/60 tracking-[0.2em] uppercase font-medium">
-              Coming soon
+              Available for select projects
             </p>
           </div>
 
@@ -179,19 +149,19 @@ export function App() {
     transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
     className="text-xs sm:text-sm text-white/40 font-light tracking-wide text-center"
   >
-    Refocal Studio is an extension of Sherif Dauda&apos;s work.{' '}
+    An independent creative studio founded by Sherif Dauda.{' '}
     <a
       href="https://sherifdauda.notion.site"
       target="_blank"
       rel="noopener noreferrer"
       className="text-white/60 hover:text-white transition-colors cursor-pointer"
     >
-      View selected projects →
+      Explore selected work →
     </a>
   </motion.p>
 </section>
 
-      {/* SECOND SECTION - Email Signup */}
+      {/* CONTACT SECTION */}
       <section className="relative z-10 w-full bg-[#050505] py-32 px-6 flex flex-col items-center justify-center border-t border-white/5">
         <motion.div
           initial={{
@@ -212,43 +182,17 @@ export function App() {
           }}
           className="w-full max-w-md flex flex-col items-center text-center">
           
+          <h2 className="text-2xl md:text-3xl text-white/95 font-light tracking-wide mb-4">
+            Have something in mind?
+          </h2>
           <p className="text-sm md:text-base text-white/50 font-light tracking-wide mb-8">
-            Be the first to know when Refocal Studio launches →
+            Let's talk about your next project.
           </p>
-
-          {!submitted ?
-          <form
-            name="waitlist"
-            onSubmit={handleSubmit}
-            className="flex flex-col sm:flex-row gap-3 sm:gap-0 w-full">
-            
-              <input
-              type="email"
-              name="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="your@email.com"
-              required
-              className="flex-1 bg-white/[0.03] border border-white/[0.08] sm:rounded-r-none rounded-sm px-5 py-4 text-sm text-white/80 placeholder:text-white/20 font-light tracking-wide outline-none focus:border-white/20 transition-colors duration-300" />
-            
-              <button
-              type="submit"
-              className="bg-white/[0.08] border border-white/[0.08] sm:border-l-0 sm:rounded-l-none rounded-sm px-6 py-4 text-xs text-white/70 uppercase tracking-[0.15em] font-medium hover:bg-white/[0.12] hover:text-white transition-all duration-300 whitespace-nowrap">
-              
-                Notify me
-              </button>
-            </form> :
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full bg-white/[0.03] border border-white/[0.08] rounded-sm px-5 py-4">
-              <p className="text-sm text-white/60 font-light tracking-wide">
-                You're on the list. Thank you.
-              </p>
-            </motion.div>
-          }
+          <a
+            href="mailto:hello@refocal.studio"
+            className="inline-flex items-center justify-center bg-white/[0.08] border border-white/[0.08] rounded-sm px-6 py-4 text-xs text-white/70 uppercase tracking-[0.15em] font-medium hover:bg-white/[0.12] hover:text-white transition-all duration-300 whitespace-nowrap">
+            Get in touch ↗
+          </a>
         </motion.div>
       </section>
     </div>);
