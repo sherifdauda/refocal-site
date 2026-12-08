@@ -151,7 +151,7 @@ export function App() {
   >
     An independent creative studio founded by Sherif Dauda.{' '}
     <a
-      href="https://sherifdauda.notion.site"
+      href="https://sherifdauda.com"
       target="_blank"
       rel="noopener noreferrer"
       className="text-white/60 hover:text-white transition-colors cursor-pointer"
